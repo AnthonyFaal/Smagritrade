@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>89171469234-9bo5g4se68i8g4r477dglqt8sd2mfcab.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.89171469234-9bo5g4se68i8g4r477dglqt8sd2mfcab</string>
+	<key>API_KEY</key>
+	<string>AIzaSyDOSnNdq6MxkfqnDgU6OKxAR5na_v6MJ3k</string>
+	<key>GCM_SENDER_ID</key>
+	<string>89171469234</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.example.client</string>
+	<key>PROJECT_ID</key>
+	<string>farm-app-arduino</string>
+	<key>STORAGE_BUCKET</key>
+	<string>farm-app-arduino.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:89171469234:ios:8c41b727b8bcb1fd4dbaab</string>
+</dict>
+</plist>
