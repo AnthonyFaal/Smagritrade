@@ -10,7 +10,7 @@ class AnalytiScreen extends StatefulWidget {
 
 class _AnalytiScreenState extends State<AnalytiScreen> {
   final List<String> gases= [
-    'Nitrogen', 'Methane', 'Carbon', ];
+    'Nitrogen', 'Potassium', 'Calcium', ];
   final List<String> days = [
     'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday',"Sunday" ];
   @override
@@ -212,7 +212,7 @@ class _AnalytiScreenState extends State<AnalytiScreen> {
                       DropdownWidget(
                         items: gases,
                         selectedValue: gases.first, // Set the default selected gas to the first index
-                        hintText: 'Select Gas',
+                        hintText: 'Nutrient',
                         onChanged: (value) {
                           // Handle gas selection
                         },
@@ -229,8 +229,10 @@ class _AnalytiScreenState extends State<AnalytiScreen> {
                       ),
                     ],
                   ),
-                  ],
-                    ),
+                  
+                ],
+
+               ),
             ))
             ])
       ,

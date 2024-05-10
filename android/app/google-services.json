@@ -1,6 +1,7 @@
 {
   "project_info": {
     "project_number": "89171469234",
+    "firebase_url": "https://farm-app-arduino-default-rtdb.firebaseio.com",
     "project_id": "farm-app-arduino",
     "storage_bucket": "farm-app-arduino.appspot.com"
   },

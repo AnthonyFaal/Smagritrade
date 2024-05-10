@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../Models/UserModel.dart';
+import '../../models/UserModel.dart';
 import '../../services/AuthService.dart';
 import '../../shared/loading.dart';
 import '../../utils/Form.validator.dart';

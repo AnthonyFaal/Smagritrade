@@ -17,6 +17,7 @@ class Farm {
     required this.size,
     required this.location,
     required this.date,
+    
   });
 
   factory Farm.fromSnapshot(DataSnapshot snapshot) {
@@ -32,3 +33,28 @@ class Farm {
     );
   }
 }
+
+
+class SensorData {
+  final double humidity;
+  final double soilMoisture;
+  final double temperature;
+  final double waterLevel;
+
+  SensorData({
+    required this.humidity,
+    required this.soilMoisture,
+    required this.temperature,
+    required this.waterLevel,
+  });
+
+  factory SensorData.fromJson(Map<String, dynamic> json) {
+    return SensorData(
+      humidity: json['Humidity'] ?? 0,
+      soilMoisture: json['Soil_moisture'] ?? 0,
+      temperature: json['Temperature']?.toDouble() ?? 0.0,
+      waterLevel: json['Waterlevel'] ?? 0,
+    );
+  }
+}
+

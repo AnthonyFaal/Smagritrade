@@ -7,7 +7,7 @@ import 'firebase_options.dart';
 import 'src/screens/auth/Signin.Page.dart';
 import 'src/screens/auth/Signup.page.dart';
 import 'src/screens/home/Home.Page.dart';
-import 'src/screens/Farms/AddFarm.dart';
+import 'src/screens/home/Farms/AddFarm.dart';
 import 'src/screens/messages/messages.screen.dart';
 
 Future<void>  main() async {
@@ -40,6 +40,7 @@ class MyApp extends StatelessWidget {
       
       initialRoute: '/wrapper',
       routes: {
+         '/weather': (context)=> Wrapper(),
         '/wrapper': (context)=> Wrapper(),
         '/login': (context) => LoginScreen(),
         '/signup': (context) => SignupScreen(),

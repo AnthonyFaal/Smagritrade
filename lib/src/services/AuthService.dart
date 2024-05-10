@@ -1,5 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import '../Models/UserModel.dart';
+import '../models/UserModel.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class FirebaseAuthService {
@@ -40,6 +40,26 @@ class FirebaseAuthService {
     }
   }
 
+Future<void> resetPassword(String email) async {
+  try {
+    await _firebaseAuth.sendPasswordResetEmail(email: email);
+  } catch (e) {
+    print('Error sending password reset email: $e');
+    throw e; // Propagate the error to handle it in the UI
+  }
+}
+
+Future<void> updatePassword(String newPassword) async {
+  try {
+    User? currentUser = _firebaseAuth.currentUser;
+    if (currentUser != null) {
+      await currentUser.updatePassword(newPassword);
+    }
+  } catch (e) {
+    print('Error during password update: $e');
+    throw e; // Add a throw statement to propagate the error
+  }
+}
   // Sign out
   Future<void> signOut() async {
     try {

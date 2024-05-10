@@ -2,10 +2,10 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../../services/FarmService.dart';
-import '../../shared/constants.dart';
-import '../../shared/loading.dart';
-import '../../widgets/farm_field.dart';
+import '../../../services/FarmService.dart';
+import '../../../shared/constants.dart';
+import '../../../shared/loading.dart';
+import '../../../widgets/farm_field.dart';
 
 class AddFarmScreen extends StatefulWidget {
 @override

@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:firebase_storage/firebase_storage.dart';
-import '../Models/FarmModel.dart';
+import '../models/FarmModel.dart';
 import 'AuthService.dart';
 import 'package:image/image.dart';
 
@@ -82,22 +82,20 @@ class FarmService {
   }); 
 }
 
-
-
 Future<void> updateFarm(String farmId, String farmImage, String name, String size, String location) async {
-    try {
-      await _farmsRef.child(farmId).update({
-        'farmImage': farmImage,
-        'name': name,
-        'size': size,
-        'location': location,
-      });
-    } catch (e) {
-      print('Error updating farm: $e');
-      
-      // Handle error
-    }
+  try {
+    await _farmsRef.child(farmId).update({
+      'farmImage': farmImage,
+      'name': name,
+      'size': size,
+      'location': location,
+    });
+    print('Farm updated successfully.');
+  } catch (e) {
+    print('Error updating farm: $e');
+    // Handle error
   }
+}
 
   Future<void> deleteFarm(String farmId) async {
     try {
@@ -108,4 +106,28 @@ Future<void> updateFarm(String farmId, String farmImage, String name, String siz
     }
   }
 
+}
+
+
+//Sensor data 
+
+class SensorService {
+  final databaseReference = FirebaseDatabase.instance.reference();
+
+  Stream<SensorData> getSensorData() {
+    try {
+      return databaseReference.child('your_path_to_data').onValue.map((event) {
+        final Map<String, dynamic>? dataMap = event.snapshot.value as Map<String, dynamic>?;
+
+        if (dataMap != null) {
+          return SensorData.fromJson(dataMap);
+        } else {
+          throw Exception('Snapshot value is null');
+        }
+      });
+    } catch (e) {
+      print('Error fetching sensor data: $e');
+      throw e;
+    }
+  }
 }

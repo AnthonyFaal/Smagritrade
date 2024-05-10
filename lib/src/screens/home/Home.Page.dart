@@ -1,8 +1,7 @@
 import 'package:client/src/shared/constants.dart';
 import 'package:flutter/material.dart';
-import '../../services/LocationDataService.dart';
 import '../../widgets/TopBar/topbarWidget.dart';
-import '../Farms/FarmList.dart';
+import 'Farms/FarmList.dart';
 
 class HomeScreen extends StatefulWidget {
   @override
@@ -11,9 +10,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
    bool isCameraActivated = true; // Initial state is activated
-  LocationService _locationService = LocationService();
 
-    
   @override
   Widget build(BuildContext context) {
     return Scaffold(

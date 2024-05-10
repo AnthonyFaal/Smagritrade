@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
 
-import '../Models/Onboarding.Model.dart';
+import '../models/Onboarding.Model.dart';
 
 class OnboardingItemWidget extends StatelessWidget {
   final OnboardingItem onboardingItem;

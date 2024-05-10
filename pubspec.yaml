@@ -37,7 +37,6 @@ dependencies:
   provider: ^6.1.2
   firebase_crashlytics: ^3.4.9
   flutter_launcher_icons: ^0.13.1
-  cloud_firestore: ^4.14.0
   shared_preferences: ^2.2.2
   firebase_database: ^10.4.0
   image_picker: ^1.0.7
@@ -45,13 +44,17 @@ dependencies:
   path_provider: ^2.1.2
   firebase_storage: ^11.6.0
   intl: ^0.19.0
-  circle_progress_bar: ^0.1.2
+  circle_progress_bar: ^0.1.2 
  # zendesk_messaging: ^2.8.0
   location: ^5.0.3
   image: ^4.1.7
   geocoding: ^3.0.0
   cached_network_image: ^3.3.1
-  
+  expandable: ^5.0.1
+  fl_chart: ^0.65.0
+  geolocator: ^11.0.0
+  http: ^1.1.0
+  flutter_dotenv: ^5.1.0
   
   
   

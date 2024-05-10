@@ -1,6 +1,6 @@
 import 'package:client/src/shared/constants.dart';
 import 'package:flutter/material.dart';
-import '../../Models/Onboarding.Model.dart';
+import '../../models/Onboarding.Model.dart';
 import '../../widgets/Onboarding_item_widget.dart';
 
 class OnboardingPage extends StatefulWidget {

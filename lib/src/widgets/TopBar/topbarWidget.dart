@@ -1,5 +1,7 @@
+import 'package:client/src/screens/settings/settings_lists/Notifications.dart';
 import 'package:flutter/material.dart';
 
+import '../../screens/settings/settings_lists/AccountPage.dart';
 import '../../shared/constants.dart';
 
 class TopBar extends StatelessWidget {
@@ -41,7 +43,14 @@ class TopBar extends StatelessWidget {
               ),
               Spacer(),
               GestureDetector(
-                onTap: () {},
+                onTap: () {
+                   Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => NotificationsPage(),
+                    ),
+                  );
+                },
                 child: Icon(
                   Icons.notifications_active,
                   size: 36,
@@ -50,7 +59,14 @@ class TopBar extends StatelessWidget {
               ),
               SizedBox(width: 4),
               GestureDetector(
-                onTap: () {},
+                onTap: () {
+                   Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => AccountPage(),
+                    ),
+                  );
+                },
                 child: CircleAvatar(
                   radius: 18,
                   backgroundColor: Colors.white,
