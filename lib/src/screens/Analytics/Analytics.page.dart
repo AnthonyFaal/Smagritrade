@@ -3,21 +3,21 @@ import 'package:client/src/widgets/TopBar/topbarWidget.dart';
 import 'package:flutter/material.dart';
 import 'package:circle_progress_bar/circle_progress_bar.dart';
 
-class AnalytiScreen extends StatefulWidget {
+class AnalyticsScreen extends StatefulWidget {
   @override
-  State<AnalytiScreen> createState() => _AnalytiScreenState();
+  State<AnalyticsScreen> createState() => _AnalytiScreenState();
 }
 
-class _AnalytiScreenState extends State<AnalytiScreen> {
+class _AnalytiScreenState extends State<AnalyticsScreen> {
   final List<String> gases= [
     'Nitrogen', 'Potassium', 'Calcium', ];
   final List<String> days = [
     'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday',"Sunday" ];
   @override
   Widget build(BuildContext context) {
-    double humidTemp_height =90;
+    double humidTemp_height =100;
     double humidTemp_width =125;
-    double Moisture_pump_height =130;
+    double Moisture_pump_height =140;
     double Moisture_pump_width =125;
     Color cont_Color=Colors.white;
     double progessValue =73/100;
@@ -121,7 +121,7 @@ class _AnalytiScreenState extends State<AnalytiScreen> {
                                 children: [
                                   Text("Soil Moisture",
                                   style: headerStyle,),
-                                  SizedBox(height: 10,),
+                                  SizedBox(height: 5,),
                                  Stack(
                                   alignment: Alignment.center,
                                   children: [
@@ -179,7 +179,7 @@ class _AnalytiScreenState extends State<AnalytiScreen> {
                                         style: pum_Values_Style,)
                                       ],
                                     ),
-                                    SizedBox(height: 7),
+                                    SizedBox(height: 2),
                                      Row(
                                       children: [
                                         Text("Status: ",
@@ -188,7 +188,7 @@ class _AnalytiScreenState extends State<AnalytiScreen> {
                                         style: pum_Values_Style,)
                                       ],
                                     ),
-                                    SizedBox(height: 7),
+                                    SizedBox(height: 2),
                                      Row(
                                       children: [
                                         Text("Pressure: ",

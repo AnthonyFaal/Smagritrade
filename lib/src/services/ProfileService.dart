@@ -4,10 +4,10 @@ import 'package:firebase_database/firebase_database.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:image/image.dart';
 import 'AuthService.dart';
-import 'Profile.dart';
+import '../models/Profile.dart';
 
 class ProfileService {
-  final DatabaseReference _profileRef = FirebaseDatabase.instance.reference().child('profiles');
+  final DatabaseReference _profileRef = FirebaseDatabase.instance.ref().child('profiles');
   final FirebaseAuthService _authService = FirebaseAuthService();
 
   Future<String?> uploadProfileImage(File imageFile) async {

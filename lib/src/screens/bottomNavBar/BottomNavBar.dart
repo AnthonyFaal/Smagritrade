@@ -20,7 +20,7 @@ class _BottomNavScreenState extends State<BottomNavScreen> {
   final List<Widget> _screens = [
     HomeScreen(),
     FeedPage(),
-    AnalytiScreen(),
+    AnalyticsScreen(),
     SettingsScreen(),
   ];
 

@@ -1,8 +1,11 @@
 import 'package:client/src/shared/constants.dart';
 import 'package:flutter/material.dart';
+import 'package:geolocator/geolocator.dart';
+import '../../models/weather.dart';
+import '../../services/WeatherService.dart';
 import '../../widgets/TopBar/topbarWidget.dart';
 import 'Farms/FarmList.dart';
-
+import 'package:intl/intl.dart';
 class HomeScreen extends StatefulWidget {
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -10,6 +13,68 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
    bool isCameraActivated = true; // Initial state is activated
+  final WeatherService weatherService = WeatherService();
+  Weather? weather;
+  bool isLoading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _determinePosition().then((position) {
+      fetchWeather(position.latitude, position.longitude);
+    });
+  }
+
+  Future<Position> _determinePosition() async {
+    bool serviceEnabled;
+    LocationPermission permission;
+
+    // Test if location services are enabled.
+    serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    if (!serviceEnabled) {
+      return Future.error('Location services are disabled.');
+    }
+
+    permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied) {
+        return Future.error('Location permissions are denied');
+      }
+    }
+
+    if (permission == LocationPermission.deniedForever) {
+      return Future.error('Location permissions are permanently denied, we cannot request permissions.');
+    }
+
+    return await Geolocator.getCurrentPosition();
+  }
+
+ void fetchWeather(double latitude, double longitude) async {
+  if (!mounted) return; // Check if the widget is still mounted
+  setState(() {
+    isLoading = true;
+  });
+
+  try {
+    Weather fetchedWeather = await weatherService.fetchWeatherByLocation(latitude, longitude);
+    if (mounted) {
+      setState(() {
+        weather = fetchedWeather;
+      });
+    }
+  } catch (e) {
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error fetching weather data')));
+    }
+  } finally {
+    if (mounted) {
+      setState(() {
+        isLoading = false;
+      });
+    }
+  }
+}
 
   @override
   Widget build(BuildContext context) {
@@ -28,13 +93,13 @@ class _HomeScreenState extends State<HomeScreen> {
               child: _buildWeatherSection(),
             ),
             Positioned(
-              top: 380,
+              top: 390,
               left: 10,
               right: 10,
               child: _buildCameraSection(),
             ),
             Positioned(
-              top: 425,
+              top: 435,
               left: 10,
               right: 10,
               child: _buildMyFarmsSection(context),
@@ -49,6 +114,7 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Icon(
           Icons.message_outlined,
           size: 30,
+          color: textcolor,
         ),
         backgroundColor: primaryColor,
       ),
@@ -56,159 +122,160 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
  
-  Widget _buildWeatherSection() {
+ Widget _buildWeatherSection() {
   return Container(
+    
     decoration: BoxDecoration(
       color: Colors.white,
       borderRadius: BorderRadius.circular(12),
     ),
     child: Padding(
       padding: const EdgeInsets.all(8.0),
-      child: Column(
-        children: [
-          // Weather-related UI elements from the original code
-          Row(
-            children: [
-              Text(
-                "Today",
-                style: TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 19,
-                ),
-              ),
-              Spacer(),
-              Text(
-                "Sat, 23 Mar",
-                style: TextStyle(
-                  fontWeight: FontWeight.w500,
-                  fontSize: 17,
-                ),
-              ),
-            ],
-          ),
-          // Second section
-          Row(
-            children: [
-              Column(
-                children: [
-                  Row(
-                    children: [
-                      Icon(Icons.location_on),
-                      Text(
-                        "Ghana, Accra",
-                        style: TextStyle(
-                          fontWeight: FontWeight.w500,
-                          fontSize: 16,
-                        ),
-                      ),
-                    ],
-                  ),
-                  Text(
-                    "${34}C",
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 27,
-                    ),
-                  ),
-                ],
-              ),
-              Spacer(),
-              Container(
-                height: 75,
-                width: 75,
-                decoration: BoxDecoration(
-                  image: DecorationImage(
-                    image: AssetImage("assets/images/home_assets/pngwing.png"),
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          Divider(
-            color: Colors.grey,
-            thickness: 1.5,
-            height: 10,
-          ),
-          Container(
-            height: 70,
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage("assets/images/home_assets/Frame.png"),
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(left: 10),
-            child: Row(
+      child: weather == null
+          ? Center(child: Text('Fetching weather information...'))
+          : Column(
               children: [
-                Column(
+                Row(
                   children: [
                     Text(
-                      "69%",
+                      "Today",
                       style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 19,
                       ),
                     ),
-                    SizedBox(height: 5),
+                    Spacer(),
                     Text(
-                      "Humidity",
+                      DateFormat('EEE, d MMM').format(DateTime.now()),
                       style: TextStyle(
                         fontWeight: FontWeight.w500,
-                        fontSize: 15,
+                        fontSize: 17,
                       ),
                     ),
                   ],
                 ),
-                Spacer(),
-                Padding(
-                  padding: const EdgeInsets.only(left: 20),
-                  child: Column(
-                    children: [
-                      Text(
-                        "6 m/s",
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 18,
+                Row(
+                  children: [
+                    Column(
+                      children: [
+                        Row(
+                          children: [
+                            Icon(Icons.location_on),
+                            Text(
+                              "${weather!.country}, ${weather!.cityName}",
+                              style: TextStyle(
+                                fontWeight: FontWeight.w500,
+                                fontSize: 16,
+                              ),
+                            ),
+                          ],
+                        ),
+                        Text(
+                          '${weather!.temperature}°C',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 27,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Spacer(),
+                    Container(
+                      height: 75,
+                      width: 75,
+                      decoration: BoxDecoration(
+                        image: DecorationImage(
+                          image: AssetImage("assets/images/home_assets/pngwing.png"),
+                          fit: BoxFit.cover,
                         ),
                       ),
-                      SizedBox(height: 5),
-                      Text(
-                        "Wind",
-                        style: TextStyle(
-                          fontWeight: FontWeight.w500,
-                          fontSize: 15,
+                    ),
+                  ],
+                ),
+                Divider(
+                  color: Colors.grey,
+                  thickness: 1.5,
+                  height: 10,
+                ),
+                Container(
+                  height: 70,
+                  decoration: BoxDecoration(
+                    image: DecorationImage(
+                      image: AssetImage("assets/images/home_assets/Frame.png"),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(left: 10),
+                  child: Row(
+                    children: [
+                      Column(
+                        children: [
+                          Text(
+                            '${weather!.humidity}%',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 18,
+                            ),
+                          ),
+                          SizedBox(height: 5),
+                          Text(
+                            "Humidity",
+                            style: TextStyle(
+                              fontWeight: FontWeight.w500,
+                              fontSize: 15,
+                            ),
+                          ),
+                        ],
+                      ),
+                      Spacer(),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 20),
+                        child: Column(
+                          children: [
+                            Text(
+                              "${weather!.windSpeed} m/s",
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 18,
+                              ),
+                            ),
+                            SizedBox(height: 5),
+                            Text(
+                              "Wind",
+                              style: TextStyle(
+                                fontWeight: FontWeight.w500,
+                                fontSize: 15,
+                              ),
+                            ),
+                          ],
                         ),
+                      ),
+                      Spacer(),
+                      Column(
+                        children: [
+                          Text(
+                            "${weather!.feelsLike}°C",
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 18,
+                            ),
+                          ),
+                          SizedBox(height: 5),
+                          Text(
+                            "Feels Like",
+                            style: TextStyle(
+                              fontWeight: FontWeight.w500,
+                              fontSize: 15,
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
-                ),
-                Spacer(),
-                Column(
-                  children: [
-                    Text(
-                      "+22C",
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 18,
-                      ),
-                    ),
-                    SizedBox(height: 5),
-                    Text(
-                      "Soil humidity",
-                      style: TextStyle(
-                        fontWeight: FontWeight.w500,
-                        fontSize: 15,
-                      ),
-                    ),
-                  ],
                 ),
               ],
             ),
-          ),
-        ],
-      ),
     ),
   );
 }
@@ -294,16 +361,17 @@ class _HomeScreenState extends State<HomeScreen> {
                   Navigator.pushNamed(context, '/addfarm');
                 }
               : null,
-          child: Text("Add new farm"),
+          child: Text("Add new farm", 
+          style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: textcolor,
+                fontSize: 18)),
           style: ElevatedButton.styleFrom(
-            primary: primaryColor,
+            backgroundColor: primaryColor,
             padding: EdgeInsets.symmetric(
                 horizontal: MediaQuery.of(context).size.width * 0.31,
                 vertical: 15),
-            textStyle: TextStyle(
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
-                fontSize: 18)),
+           ),
         ),
       ),
       if (!isCameraActivated)

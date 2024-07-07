@@ -14,7 +14,11 @@ class CustomButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton(
       onPressed: onPressed,
-      child: Text(text),
+      child: Text(text,
+      style:  TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w600
+                    ),),
       style: ElevatedButton.styleFrom(
         backgroundColor: primaryColor,
         padding: EdgeInsetsDirectional.symmetric(vertical: 15, horizontal: MediaQuery.of(context).size.height*0.15),
@@ -22,10 +26,7 @@ class CustomButton extends StatelessWidget {
                       borderRadius: BorderRadius.circular(15),
                 
                     ),
-                    textStyle: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w600
-                    )
+                    
       ),
     );
   }

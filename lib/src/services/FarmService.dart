@@ -1,12 +1,12 @@
 import 'dart:io';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:firebase_storage/firebase_storage.dart';
-import '../models/FarmModel.dart';
+import '../models/Farm.dart';
 import 'AuthService.dart';
 import 'package:image/image.dart';
 
 class FarmService {
- final DatabaseReference _farmsRef = FirebaseDatabase.instance.reference().child('farms');
+ final DatabaseReference _farmsRef = FirebaseDatabase.instance.ref().child('farms');
   final FirebaseAuthService _authService = FirebaseAuthService();
 
  Future<String> uploadImageToFirebase(File imageFile) async {
@@ -108,26 +108,3 @@ Future<void> updateFarm(String farmId, String farmImage, String name, String siz
 
 }
 
-
-//Sensor data 
-
-class SensorService {
-  final databaseReference = FirebaseDatabase.instance.reference();
-
-  Stream<SensorData> getSensorData() {
-    try {
-      return databaseReference.child('your_path_to_data').onValue.map((event) {
-        final Map<String, dynamic>? dataMap = event.snapshot.value as Map<String, dynamic>?;
-
-        if (dataMap != null) {
-          return SensorData.fromJson(dataMap);
-        } else {
-          throw Exception('Snapshot value is null');
-        }
-      });
-    } catch (e) {
-      print('Error fetching sensor data: $e');
-      throw e;
-    }
-  }
-}

@@ -203,15 +203,16 @@ class _AddFarmScreenState extends State<AddFarmScreen> {
                       : Center(
                           child: ElevatedButton(
                             onPressed: _addFarm,
-                            child: Text("Add Farm"),
-                            style: ElevatedButton.styleFrom(
-                              primary: primaryColor,
-                              fixedSize: Size(150, 50),
-                              textStyle: TextStyle(
+                            child: Text("Add Farm",
+                            style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 color: Colors.white,
                                 fontSize: 18,
-                              ),
+                              ),),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: primaryColor,
+                              fixedSize: Size(150, 50),
+                            
                             ),
                           ),
                         ),

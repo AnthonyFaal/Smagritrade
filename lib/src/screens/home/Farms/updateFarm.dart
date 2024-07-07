@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../../../models/FarmModel.dart';
+import '../../../models/Farm.dart';
 import '../../../services/FarmService.dart';
 import '../../../shared/constants.dart';
 import '../../../shared/loading.dart';
@@ -201,15 +201,16 @@ void _updateFarm() async {
                         Center(
                           child: ElevatedButton(
                             onPressed: _updateFarm,
-                            child: Text("Update Farm"),
-                            style: ElevatedButton.styleFrom(
-                              primary: primaryColor,
-                              fixedSize: Size(150, 50),
-                              textStyle: TextStyle(
+                            child: Text("Update Farm",
+                            style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 color: Colors.white,
                                 fontSize: 18,
-                              ),
+                              ),),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: primaryColor,
+                              fixedSize: Size(150, 50),
+                             
                             ),
                           ),
                         ),
