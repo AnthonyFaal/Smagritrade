@@ -1,15 +1,53 @@
-import 'package:client/src/shared/constants.dart';
 import 'package:flutter/material.dart';
 import '../../models/FeedModel.dart';
-import '../../services/FeedService.dart';
-import 'FeedDetails.dart';
+import '../../services/FeedServices.dart';
+import '../../services/AuthService.dart';
+import 'FeedDetails.dart'; // Assuming this is where you navigate on feed item click
+import '../../shared/constants.dart';
 
-class FeedPage extends StatelessWidget {
-  final CropService _cropService = CropService();
+class FeedPage extends StatefulWidget {
+  @override
+  _FeedPageState createState() => _FeedPageState();
+}
+
+class _FeedPageState extends State<FeedPage> {
+  final FeedService _feedService = FeedService();
+  final FirebaseAuthService _authService = FirebaseAuthService();
+
+  List<Feed> feeds = [];
+  bool isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadFeeds();
+  }
+
+  Future<void> _loadFeeds() async {
+    try {
+      String? userId = await _authService.getCurrentUserId();
+      if (userId != null) {
+        List<Feed> fetchedFeeds = await _feedService.getFeedsByUserId(userId);
+        setState(() {
+          feeds = fetchedFeeds;
+          isLoading = false;
+        });
+      } else {
+        setState(() {
+          isLoading = false;
+        });
+        print('User ID is null.');
+      }
+    } catch (e) {
+      setState(() {
+        isLoading = false;
+      });
+      print('Error fetching feeds: $e');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    List<Feed> crops = _cropService.getCrops();
     return Scaffold(
       backgroundColor: Colors.white,
       body: Column(
@@ -39,8 +77,7 @@ class FeedPage extends StatelessWidget {
                           child: Icon(Icons.search_outlined),
                         ),
                         border: InputBorder.none,
-                        contentPadding:
-                            EdgeInsets.symmetric(horizontal: 16.0),
+                        contentPadding: EdgeInsets.symmetric(horizontal: 16.0),
                       ),
                     ),
                   ),
@@ -49,7 +86,7 @@ class FeedPage extends StatelessWidget {
                   padding: const EdgeInsets.all(20.0),
                   child: Row(
                     children: [
-                      Text(""),
+                      Text(""), // Adjust this according to your UI design
                       Spacer(),
                       Text(
                         "View saved>>>>",
@@ -62,66 +99,67 @@ class FeedPage extends StatelessWidget {
             ),
           ),
           Expanded(
-            child: ListView.builder(
-              padding: EdgeInsets.zero,
-              itemCount: crops.length,
-              itemBuilder: (context, index) {
-                return GestureDetector(
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) =>
-                            CropDetailPage(feed: crops[index]),
-                      ),
-                    );
-                  },
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: 10),
-                    child: Column(
-                      children: [
-                        Container(
-                          width: MediaQuery.of(context).size.width,
-                          height: 300,
-                          decoration: BoxDecoration(
-                            image: DecorationImage(
-                              image: AssetImage(crops[index].image),
-                              fit: BoxFit.cover,
+            child: isLoading
+                ? Center(child: CircularProgressIndicator())
+                : ListView.builder(
+                    padding: EdgeInsets.zero,
+                    itemCount: feeds.length,
+                    itemBuilder: (context, index) {
+                      return GestureDetector(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  FeedDetails(feed: feeds[index]),
                             ),
-                            borderRadius: BorderRadius.only(
-                              bottomLeft: Radius.circular(15),
-                              bottomRight: Radius.circular(15),
-                            ),
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.only(
-                                right: 40, bottom: 10),
-                            child: Text(
-                              crops[index].date,
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 18,
-                                fontWeight: FontWeight.w800,
+                          );
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.only(top: 10),
+                          child: Column(
+                            children: [
+                              Container(
+                                width: MediaQuery.of(context).size.width,
+                                height: 300,
+                                decoration: BoxDecoration(
+                                  image: DecorationImage(
+                                    image: NetworkImage(feeds[index].plantImageUrl),
+                                    fit: BoxFit.cover,
+                                  ),
+                                  borderRadius: BorderRadius.only(
+                                    bottomLeft: Radius.circular(15),
+                                    bottomRight: Radius.circular(15),
+                                  ),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.only(
+                                      right: 40, bottom: 10),
+                                  child: Text(
+                                    feeds[index].date.toIso8601String(),
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                ),
+                                alignment: Alignment.bottomRight,
                               ),
-                            ),
-                          ),
-                          alignment: Alignment.bottomRight,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 10),
-                          child: Text(
-                            crops[index].article.substring(0, 100) + '...',
-                            style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500),
+                              Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 10),
+                                child: Text(
+                                  feeds[index].prediction,
+                                  style: TextStyle(
+                                      fontSize: 16, fontWeight: FontWeight.w500),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                      ],
-                    ),
+                      );
+                    },
                   ),
-                );
-              },
-            ),
           ),
         ],
       ),

@@ -34,7 +34,7 @@ class FarmService {
   }
 }
 
-  
+   
   Future<void> addFarm(String farmImage, String name, String size, String location) async {
     try {
       String? userId = await _authService.getCurrentUserId();

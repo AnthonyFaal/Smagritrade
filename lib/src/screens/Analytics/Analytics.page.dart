@@ -1,301 +1,201 @@
+import 'dart:convert';
+import 'dart:io';
 import 'package:client/src/shared/constants.dart';
-import 'package:client/src/widgets/TopBar/topbarWidget.dart';
 import 'package:flutter/material.dart';
-import 'package:circle_progress_bar/circle_progress_bar.dart';
+import 'package:http/http.dart' as http;
+import 'package:http_parser/http_parser.dart';
+import 'package:mime/mime.dart';
+import 'package:image_picker/image_picker.dart';
+
+import '../../models/FeedModel.dart';
+import '../../services/AuthService.dart';
+import '../../services/FeedServices.dart';
 
 class AnalyticsScreen extends StatefulWidget {
   @override
-  State<AnalyticsScreen> createState() => _AnalytiScreenState();
+  _AnalyticsScreenState createState() => _AnalyticsScreenState();
 }
 
-class _AnalytiScreenState extends State<AnalyticsScreen> {
-  final List<String> gases= [
-    'Nitrogen', 'Potassium', 'Calcium', ];
-  final List<String> days = [
-    'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday',"Sunday" ];
-  @override
-  Widget build(BuildContext context) {
-    double humidTemp_height =100;
-    double humidTemp_width =125;
-    double Moisture_pump_height =140;
-    double Moisture_pump_width =125;
-    Color cont_Color=Colors.white;
-    double progessValue =73/100;
-    
-    return Scaffold(
-       backgroundColor: background_color,
-      body:Stack(children: [
-                 TopBar(),
-                 Positioned(
-                  top: 220,
-                  left: 15,
-                  right: 15,
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.vertical,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                      Row(
-                        children: [
-                          Container(
-                            height: humidTemp_height,
-                            width: humidTemp_width,
-                            decoration: BoxDecoration(
-                              color: cont_Color,
-                              borderRadius: BorderRadius.circular(5)
-                            ),
-                            child: Row(
-                               children: [
-                                
-                                Padding(
-                                  padding: const EdgeInsets.only(top: 15, bottom: 15, left: 15, right: 5),
-                                  child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text("Humidity",
-                                      style: headerStyle,),
-                                      SizedBox(height: 10,),
-                                      Text("${12}%",
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 22
-                                      ),)
-                                    ],
-                                  ),
-                                ),
-                                SizedBox(width: 10,),
-                                Image.asset("assets/images/analytics/Frame 229.png")
-                              ],
-                            ),
-                          ),
-                          Spacer(),
-                           Container(
-                            height: humidTemp_height,
-                            width: humidTemp_width+55,
-                            decoration: BoxDecoration(
-                              color: cont_Color,
-                              borderRadius: BorderRadius.circular(5)
-                            ),
-                            child: Row(
-                              children: [
-                                Padding(
-                                 padding: const EdgeInsets.only(top: 15, bottom: 15, left: 15, right: 20),
-                                  child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                     mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      Text("Temperature",
-                                        style: headerStyle,),
-                                        SizedBox(height: 10),
-                                      Text("${32}C",style: TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 25
-                                      ),)
-                                    ],
-                                  ),
-                                ),
-                                Image.asset("assets/images/analytics/Group.png")
-                              ],
-                            ),
-                          )
-                       
-                        ],
-                      ),
-                     SizedBox(height: 20,),
-                  
-                      Row(
-                        children: [
-                          Container(
-                            height: Moisture_pump_height,
-                            width: Moisture_pump_width+8,
-                            decoration: BoxDecoration(
-                              color: cont_Color,
-                              borderRadius: BorderRadius.circular(5)
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 15,vertical: 15),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  Text("Soil Moisture",
-                                  style: headerStyle,),
-                                  SizedBox(height: 5,),
-                                 Stack(
-                                  alignment: Alignment.center,
-                                  children: [
-                                    SizedBox(
-                                      width: 70,
-                                      child: CircleProgressBar(
-                                        foregroundColor: primaryColor,
-                                        backgroundColor: Color.fromARGB(255, 25, 247, 244),
-                                        value: progessValue,
-                                      ),
-                                    ),
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      crossAxisAlignment: CrossAxisAlignment.center,
-                                      children: [
-                                        Text(
-                                          (progessValue * 100).toStringAsFixed(1), // Format to one decimal point
-                                          style: TextStyle(fontSize: 16),
-                                        ),
-                                        Text(
-                                          '%',
-                                          style: TextStyle(fontSize: 16),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                )
-                  
-                                ],
-                              ),
-                            ),
-                          ),
-                          Spacer(),
-                           Container(
-                            height: Moisture_pump_height,
-                            width: Moisture_pump_width+55,
-                            decoration: BoxDecoration(
-                              color: cont_Color,
-                              borderRadius: BorderRadius.circular(5)
-                            ),
-                            child: Padding(
-                             padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
-                              child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                 mainAxisAlignment: MainAxisAlignment.start,
-                                children: [
-                                  Text("Pump",
-                                    style: headerStyle,),
-                                    SizedBox(height: 10),
-                                     Row(
-                                      children: [
-                                        Text("Flow Rate: ",
-                                        style: pum_text_Style,),
-                                        Text("${40}ltr/hr",
-                                        style: pum_Values_Style,)
-                                      ],
-                                    ),
-                                    SizedBox(height: 2),
-                                     Row(
-                                      children: [
-                                        Text("Status: ",
-                                        style: pum_text_Style,),
-                                        Text("......",
-                                        style: pum_Values_Style,)
-                                      ],
-                                    ),
-                                    SizedBox(height: 2),
-                                     Row(
-                                      children: [
-                                        Text("Pressure: ",
-                                        style: pum_text_Style,),
-                                        Text("${10}bars",
-                                        style: pum_Values_Style,)
-                                      ],
-                                    )
-                                   
-                                ],
-                              ),
-                            ),
-                          )
-                       
-                        ],
-                      ),
-                  
-                   SizedBox(height: 20,),
-                  Row(
-                    children: [
-                      DropdownWidget(
-                        items: gases,
-                        selectedValue: gases.first, // Set the default selected gas to the first index
-                        hintText: 'Nutrient',
-                        onChanged: (value) {
-                          // Handle gas selection
-                        },
-                        
-                      ),
-                      SizedBox(width: 16),
-                      DropdownWidget(
-                        items: days,
-                        hintText: 'Select Day',
-                        onChanged: (value) {
-                          // Handle day selection
-                        },
-                        selectedValue: days.first,
-                      ),
-                    ],
-                  ),
-                  
-                ],
+class _AnalyticsScreenState extends State<AnalyticsScreen> {
+    final FirebaseAuthService _authService = FirebaseAuthService();
+  File? _image;
+  final picker = ImagePicker();
+  String? _prediction;
+  String? _article;
+  bool _isLoading = false;
 
-               ),
-            ))
-            ])
-      ,
-       );
+  Future<void> _pickImage() async {
+    final pickedFile = await picker.pickImage(source: ImageSource.camera);
+    setState(() {
+      if (pickedFile != null) {
+        _image = File(pickedFile.path);
+      } else {
+        print('Take a photo to make a prediction.');
+      }
+    });
+  }
+
+Future<void> _uploadImage(File imageFile) async {
+  setState(() {
+    _isLoading = true;
+  });
+
+  final mimeTypeData = lookupMimeType(imageFile.path, headerBytes: [0xFF, 0xD8])?.split('/');
+  final imageUploadRequest = http.MultipartRequest(
+    'POST',
+    Uri.parse('https://cocoa-sjvlpiiqva-uc.a.run.app/predict/'),
+  );
+
+  final file = await http.MultipartFile.fromPath(
+    'file',
+    imageFile.path,
+    contentType: MediaType(mimeTypeData![0], mimeTypeData[1]),
+  );
+
+  imageUploadRequest.files.add(file);
+  imageUploadRequest.headers['Accept'] = 'application/json';
+
+  try {
+    final streamedResponse = await imageUploadRequest.send();
+    final response = await http.Response.fromStream(streamedResponse);
+
+    if (response.statusCode == 200) {
+      final responseData = json.decode(response.body);
+      setState(() {
+        _prediction = responseData['prediction'];
+        _article = responseData['article'];
+      });
+
+      // Save to Firebase
+      if (_prediction != null) {
+        String? userId = await _authService.getCurrentUserId();
+        if (userId != null) {
+          Feed feed = Feed(
+            uid: userId,
+            feedId: DateTime.now().millisecondsSinceEpoch.toString(),
+            plantImageUrl: imageFile.path,
+            prediction: _prediction!,
+            article: _article ?? '', // Provide a default value if article can be null
+            date: DateTime.now(),
+          );
+          await FeedService().createFeed(feed);
+        } else {
+          print('User ID is null.');
+        }
+      }
+    } else {
+      print('Failed to get prediction. Status code: ${response.statusCode}');
+    }
+  } catch (e) {
+    print('Error uploading image: $e');
+  } finally {
+    setState(() {
+      _isLoading = false;
+    });
   }
 }
 
-
-class DropdownWidget extends StatelessWidget {
-  final List<String> items;
-  final String? selectedValue;
-  final String hintText;
-  final Function(String?) onChanged;
-
-  const DropdownWidget({
-    required this.items,
-    required this.selectedValue,
-    required this.hintText,
-    required this.onChanged,
-  });
-
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: Container(
-        margin: EdgeInsets.symmetric(horizontal: 8),
-        padding: EdgeInsets.symmetric(horizontal: 16),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(10),
+    return Scaffold(
+      backgroundColor: background_color,
+      appBar: AppBar(
+        title: Text('Analytics Screen',
+        style: TextStyle(color: Colors.white),),
+        centerTitle: true,
+      backgroundColor: primaryColor,),
+    
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            _image == null
+                ? Text(
+                    'No image selected.',
+                    style: TextStyle(fontSize: 18, color: Colors.grey),
+                  )
+                : Image.file(
+                    _image!,
+                    width: double.infinity,
+                    height: 300,
+                    fit: BoxFit.cover,
+                  ),
+            SizedBox(height: 20),
+            _image == null
+                ? SizedBox.shrink() // Hide button if no image is selected
+                : _isLoading
+                    ? CircularProgressIndicator()
+                    : ElevatedButton.icon(
+                        onPressed: () async {
+                          if (_image != null) {
+                            await _uploadImage(_image!);
+                          }
+                        },
+                        icon: Icon(Icons.cloud_upload),
+                        label: Text('Upload Image'),
+                      ),
+            SizedBox(height: 20),
+            _prediction == null
+                ? Container()
+                : Card(
+                    elevation: 2,
+                    margin: EdgeInsets.symmetric(vertical: 10),
+                    child: Padding(
+                      padding: const EdgeInsets.all(16.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Prediction:',
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          SizedBox(height: 10),
+                          Text(
+                            _prediction!,
+                            style: TextStyle(fontSize: 16),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+            _article == null
+                ? Container()
+                : Card(
+                    elevation: 2,
+                    margin: EdgeInsets.symmetric(vertical: 10),
+                    child: Padding(
+                      padding: const EdgeInsets.all(16.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Article:',
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          SizedBox(height: 10),
+                          Text(
+                            _article!,
+                            style: TextStyle(fontSize: 16),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+          ],
         ),
-        child: DropdownButtonHideUnderline(
-          child: DropdownButton<String>(
-            value: selectedValue,
-            items: items.map((String value) {
-              return DropdownMenuItem<String>(
-                value: value,
-                child: Text(value),
-              );
-            }).toList(),
-            onChanged: onChanged,
-            hint: Text(hintText),
-          ),
-        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: _pickImage,
+        backgroundColor: primaryColor,
+        child: Icon(Icons.add_a_photo, color: Colors.white,),
       ),
     );
   }
 }
-
-const headerStyle =TextStyle(
-  color: Colors.black45,
-  fontWeight: FontWeight.w500,
-  fontSize: 16
-);
-
-const pum_text_Style =TextStyle(
-  fontWeight: FontWeight.w400,
-  fontSize: 16
-);
-
-const pum_Values_Style =TextStyle(
-  color: primaryColor,
-  fontWeight: FontWeight.w400,
-  fontSize: 16
-);
-

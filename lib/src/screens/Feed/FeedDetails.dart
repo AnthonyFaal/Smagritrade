@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import '../../models/FeedModel.dart';
 import '../../shared/constants.dart';
 
-class CropDetailPage extends StatelessWidget {
+class FeedDetails extends StatelessWidget {
   final Feed feed;
 
-  CropDetailPage({required this.feed});
+  FeedDetails({required this.feed});
 
   @override
   Widget build(BuildContext context) {
@@ -13,9 +13,11 @@ class CropDetailPage extends StatelessWidget {
       backgroundColor: background_color,
       appBar: AppBar(
         leading: IconButton(
-          icon: Icon(Icons.navigate_before,
-          color: Colors.black,
-          size: 30,), 
+          icon: Icon(
+            Icons.navigate_before,
+            color: Colors.black,
+            size: 30,
+          ),
           onPressed: () {
             Navigator.of(context).pop();
           },
@@ -32,7 +34,7 @@ class CropDetailPage extends StatelessWidget {
               height: 300,
               decoration: BoxDecoration(
                 image: DecorationImage(
-                  image: AssetImage(feed.image),
+                  image: NetworkImage("${feed.plantImageUrl}"),
                   fit: BoxFit.cover,
                 ),
               ),

@@ -80,6 +80,7 @@ class _LoginScreenState extends State<LoginScreen> {
     return _isLoading
         ? Loading() // Show the loading widget when isLoading is true
         : Scaffold(
+          backgroundColor: Colors.white,
             body: SingleChildScrollView(
               child: Container(
                 height: MediaQuery.of(context).size.height,
